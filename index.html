@@ -275,6 +275,19 @@ img,video{max-width:100%}
 .platforms{display:grid;gap:1.25rem}
 @media (min-width:720px){.platforms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}}
 .platforms>:only-child{grid-column:1/-1}
+/* reviews: one sideways row that snaps card by card (1 on phones with the next one peeking, 3 on computers) */
+.platforms.rv{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:.2rem .1rem .9rem}
+.platforms.rv::-webkit-scrollbar{display:none}
+.platforms.rv>.review{scroll-snap-align:start}
+.platforms.rv:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:14px}
+@media (min-width:720px){.platforms.rv{grid-template-columns:none;grid-auto-columns:calc((100% - 1.5rem)/2);gap:1.5rem}}
+@media (min-width:1000px){.platforms.rv{grid-auto-columns:calc((100% - 3rem)/3)}}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.6rem}
+.rv-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.rv-nav button:hover{border-color:var(--ink-2)}
+.rv-dots{display:flex;gap:.45rem}
+.rv-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background-color .2s}
+.rv-dots span.on{background:var(--accent)}
 .review{margin:0;display:flex;flex-direction:column;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.5rem;min-width:0}
 .review:hover{border-color:var(--ink-2)}
 .stars{display:flex;gap:2px;color:var(--star)}
@@ -759,45 +772,75 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h2>What customers say</h2>
       <p>Real customer reviews, each linked to the original.</p>
     </div>
-    <div class="platforms">
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;&hellip;They kept me updated on their ETA, loaded my vehicle carefully with zero damage.&rdquo;</blockquote>
-        <span class="review-by"><strong>Armando R.</strong><span>Nov 28, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;Got to me promptly and loaded my truck quick and efficiently.&rdquo;</blockquote>
-        <span class="review-by"><strong>Alejandro S.</strong><span>Oct 19, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;&hellip;not only is the work amazing and fast but the pricing is perfect too.&rdquo;</blockquote>
-        <span class="review-by"><strong>Vania R.</strong><span>Beaverton, OR &middot; Nov 5, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;He truly cares about his customers and goes above and beyond&hellip;&rdquo;</blockquote>
-        <span class="review-by"><strong>Michelle</strong><span>Portland, OR &middot; Nov 5, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;Great customer service, fast response, and fair pricing.&rdquo;</blockquote>
-        <span class="review-by"><strong>Judith R.</strong><span>Portland, OR &middot; Nov 4, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
-      <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
-        <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-        <blockquote>&ldquo;Timely, polite, and most of all very professional.&rdquo;</blockquote>
-        <span class="review-by"><strong>LC C.</strong><span>Mar 25, 2026 &middot; via Yelp</span></span>
-        <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
-      </a>
+    <div class="rv-rail">
+      <div class="platforms rv" id="rvTrack" tabindex="0" aria-label="Customer reviews, scroll sideways for more">
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;&hellip;They kept me updated on their ETA, loaded my vehicle carefully with zero damage.&rdquo;</blockquote>
+          <span class="review-by"><strong>Armando R.</strong><span>Nov 28, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;Got to me promptly and loaded my truck quick and efficiently.&rdquo;</blockquote>
+          <span class="review-by"><strong>Alejandro S.</strong><span>Oct 19, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;&hellip;not only is the work amazing and fast but the pricing is perfect too.&rdquo;</blockquote>
+          <span class="review-by"><strong>Vania R.</strong><span>Beaverton, OR &middot; Nov 5, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;He truly cares about his customers and goes above and beyond&hellip;&rdquo;</blockquote>
+          <span class="review-by"><strong>Michelle</strong><span>Portland, OR &middot; Nov 5, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;Great customer service, fast response, and fair pricing.&rdquo;</blockquote>
+          <span class="review-by"><strong>Judith R.</strong><span>Portland, OR &middot; Nov 4, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+        <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
+          <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <blockquote>&ldquo;Timely, polite, and most of all very professional.&rdquo;</blockquote>
+          <span class="review-by"><strong>LC C.</strong><span>Mar 25, 2026 &middot; via Yelp</span></span>
+          <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
+        </a>
+      </div>
+      <div class="rv-nav">
+        <button type="button" id="rvPrev" aria-label="Previous review"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="rv-dots" id="rvDots" aria-hidden="true"></div>
+        <button type="button" id="rvNext" aria-label="Next review"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
   </div>
+<script>
+// Reviews: a sideways row. Swipe or use the arrows; it turns by itself every 5 seconds while on screen,
+// pauses under the mouse, and stops for good once someone touches it. No motion if they ask for reduced motion.
+(function(){
+  var t=document.getElementById('rvTrack');if(!t)return;
+  var cards=t.children,dots=document.getElementById('rvDots'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=0,seen=false,stopped=reduce;
+  function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:t.clientWidth}
+  function pages(){return Math.max(1,Math.round((t.scrollWidth-t.clientWidth)/step())+1)}
+  function cur(){return Math.min(pages()-1,Math.round(t.scrollLeft/step()))}
+  function go(i){var n=pages();i=(i+n)%n;t.scrollTo({left:i*step(),behavior:reduce?'auto':'smooth'})}
+  function paint(){var n=pages(),c=cur();if(dots.children.length!==n){dots.innerHTML='';for(var i=0;i<n;i++)dots.appendChild(document.createElement('span'))}
+    Array.prototype.forEach.call(dots.children,function(d,i){d.className=i===c?'on':''})}
+  function stop(){stopped=true;clearInterval(timer)}
+  function run(){clearInterval(timer);if(!stopped&&seen&&pages()>1)timer=setInterval(function(){go(cur()+1)},5000)}
+  document.getElementById('rvPrev').addEventListener('click',function(){stop();go(cur()-1)});
+  document.getElementById('rvNext').addEventListener('click',function(){stop();go(cur()+1)});
+  ['pointerdown','wheel','touchstart','keydown'].forEach(function(e){t.addEventListener(e,stop,{passive:true})});
+  t.addEventListener('mouseenter',function(){clearInterval(timer)});t.addEventListener('mouseleave',run);
+  t.addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});
+  window.addEventListener('resize',paint);paint();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;run()},{threshold:.5}).observe(t);
+})();
+</script>
 </section>
 
 <section class="section" id="location">
@@ -879,7 +922,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <div><dt>Hours</dt><dd>24 hours, every day, including holidays</dd></div>
       <div><dt>Yard</dt><dd><a href="#location">25400 SW Grahams Ferry Rd, Sherwood, OR 97140</a><span class="sub">Yard 2. Serving the 99W corridor and the Portland metro south side</span></dd></div>
       <div><dt>Repairs</dt><dd>Mechanical repair, body work and paint<span class="sub">Same family. Aguirre's Mobile Auto Repair and our own body shop.</span></dd></div>
-      <div><dt>Credentials</dt><dd>Licensed, insured, ODOT-certified<span class="sub">Locally owned</span></dd></div>
+      <div><dt>Credentials</dt><dd>Licensed and insured<span class="sub">Locally owned</span></dd></div>
       <div><dt>Find us</dt><dd><a href="https://www.yelp.com/biz/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">Aguirre's Towing and Recovery on Yelp</a></dd></div>
     </dl>
   </div>
