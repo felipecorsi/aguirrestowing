@@ -366,10 +366,11 @@ img,video{max-width:100%}
 .foot-base a:hover{text-decoration:underline}
 
 /* Fixed call bar (phones and tablets) */
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--night);border-top:1px solid var(--night-line);box-shadow:0 -6px 20px rgba(0,0,0,.22);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:1.05rem;line-height:1;padding:1.05rem .75rem;white-space:nowrap;min-width:0}
-.callbar .cb-order{flex:1.35;background:var(--accent);color:var(--on-accent)}
-.callbar .cb-call{color:var(--on-night)}
+/* phone bottom bar: two equal rounded buttons, Order a tow (yellow) and Call (outline) */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;background:var(--night);border-top:1px solid var(--night-line);box-shadow:0 -6px 20px rgba(0,0,0,.22);padding:.6rem max(.75rem,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(.75rem,env(safe-area-inset-left,0px))}
+.callbar a{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:1.05rem;line-height:1;min-height:3.1rem;padding:0 .75rem;border-radius:var(--radius);border:1.5px solid transparent;white-space:nowrap;min-width:0}
+.callbar .cb-order{background:var(--accent);color:var(--on-accent)}
+.callbar .cb-call{color:var(--on-night);border-color:color-mix(in srgb,var(--on-night) 34%,transparent)}
 .callbar .icon{width:1.2em;height:1.2em}
 @media (min-width:1000px){.callbar{display:none}}
 </style>
