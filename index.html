@@ -257,37 +257,39 @@ img,video{max-width:100%}
 .qf-fallback .btn{justify-self:start}
 
 /* Photos and clips */
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:.9rem .6rem}
-@media (min-width:560px){.gallery{gap:1rem .9rem}}
-@media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);gap:1.2rem 1.1rem}}
 .gallery figure{margin:0;min-width:0}
-@media (max-width:899px){.gallery figure:nth-child(9){display:none}}
 .gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--night-2)}
 .gallery figcaption,.clip figcaption{font-size:.84rem;line-height:1.3;color:var(--on-night-2);margin-top:.4rem}
 @media (min-width:560px){.gallery figcaption,.clip figcaption{font-size:.92rem}}
 .dark .sub-head{text-align:center}
-.clips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,64%);gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
-@media (min-width:720px){.clips{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:1.4rem;overflow:visible;padding-bottom:0}}
-.clip{margin:0;min-width:0;scroll-snap-align:start}
+.clip{margin:0;min-width:0}
 .clip video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--night-2)}
 
 /* Reviews */
 .platforms{display:grid;gap:1.25rem}
 @media (min-width:720px){.platforms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}}
 .platforms>:only-child{grid-column:1/-1}
-/* reviews: one sideways row that snaps card by card (1 on phones with the next one peeking, 3 on computers) */
-.platforms.rv{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:.2rem .1rem .9rem}
-.platforms.rv::-webkit-scrollbar{display:none}
-.platforms.rv>.review{scroll-snap-align:start}
-.platforms.rv:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:14px}
-@media (min-width:720px){.platforms.rv{grid-template-columns:none;grid-auto-columns:calc((100% - 1.5rem)/2);gap:1.5rem}}
-@media (min-width:1000px){.platforms.rv{grid-auto-columns:calc((100% - 3rem)/3)}}
-.rv-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.6rem}
-.rv-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.rv-nav button:hover{border-color:var(--ink-2)}
-.rv-dots{display:flex;gap:.45rem}
-.rv-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background-color .2s}
-.rv-dots span.on{background:var(--accent)}
+/* sideways rows (.cf): swipe or drag; the middle item is full size, the others sit back (scaled by script) */
+.cf{position:relative;display:flex;gap:var(--cf-gap,1rem);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:.5rem 0 1rem;-webkit-user-select:none;user-select:none}
+/* spacers so the first and last items can sit in the middle */
+.cf::before,.cf::after{content:"";flex:0 0 max(0px,calc((100% - var(--cf-w))/2 - var(--cf-gap,1rem)))}
+.cf::-webkit-scrollbar{display:none}
+/* soft fade at both edges instead of a hard cut */
+.cf{-webkit-mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent);mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}
+@media (min-width:720px){.cf{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}}
+.cf>*{flex:0 0 var(--cf-w);min-width:0;scroll-snap-align:center;transition:transform .3s ease,opacity .3s ease;transform-origin:center}
+.cf img{-webkit-user-drag:none}
+.cf.dragging{scroll-snap-type:none;cursor:grabbing}
+.cf.dragging>*{transition:none}
+.cf:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:14px}
+@media (hover:hover) and (pointer:fine){.cf{cursor:grab}}
+.cf-reviews{--cf-w:72%;--cf-gap:.55rem}
+@media (min-width:720px){.cf-reviews{--cf-w:420px;--cf-gap:1.25rem}}
+.cf-photos{--cf-w:72%;--cf-gap:.55rem}
+@media (min-width:720px){.cf-photos{--cf-w:560px;--cf-gap:1.25rem}}
+.cf-clips{--cf-w:56%;--cf-gap:.55rem}
+@media (min-width:720px){.cf-clips{--cf-w:270px;--cf-gap:1.25rem}}
+@media (prefers-reduced-motion:reduce){.cf>*{transition:none}}
 .review{margin:0;display:flex;flex-direction:column;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.5rem;min-width:0}
 .review:hover{border-color:var(--ink-2)}
 .stars{display:flex;gap:2px;color:var(--star)}
@@ -745,7 +747,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h2>Our trucks, real jobs</h2>
       <p>Photos and clips from our own tows. Daily drivers, collision tows, recoveries, and classics that need a careful hand.</p>
     </div>
-    <div class="gallery">
+    <div class="gallery cf cf-photos" tabindex="0" aria-label="Photos from our jobs. Swipe sideways for more.">
       <figure><img src="photos/job-01.jpg" width="960" height="720" alt="Sedan with front-end collision damage on the flatbed, Aguirre's Towing on the truck door" loading="lazy" decoding="async"><figcaption>Front-end collision, loaded and strapped</figcaption></figure>
       <figure><img src="photos/job-02.jpg" width="960" height="720" alt="Maroon 1930s hot rod sitting on the tilted flatbed" loading="lazy" decoding="async"><figcaption>Hot rod, loaded slow and level</figcaption></figure>
       <figure><img src="photos/job-04.jpg" width="960" height="720" alt="White coupe on the flatbed at night with the truck's lights on" loading="lazy" decoding="async"><figcaption>Night call, loaded and rolling</figcaption></figure>
@@ -757,7 +759,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <figure><img src="photos/job-09.jpg" width="960" height="720" alt="Pickup with a ladder rack on the flatbed at a gas station" loading="lazy" decoding="async"><figcaption>Work truck with a ladder rack</figcaption></figure>
     </div>
     <h3 class="sub-head">On video</h3>
-    <div class="clips">
+    <div class="clips cf cf-clips" data-every="0" tabindex="0" aria-label="Videos from our jobs. Swipe sideways for more.">
       <figure class="clip"><video controls playsinline muted loop preload="none" poster="clips/motorhome.jpg" width="576" height="1024" aria-label="Video: a motorhome riding on the Aguirre's flatbed"><source src="clips/motorhome.mp4" type="video/mp4"></video><figcaption>A motorhome on the flatbed</figcaption></figure>
       <figure class="clip"><video controls playsinline muted loop preload="none" poster="clips/collision.jpg" width="576" height="1024" aria-label="Video: a pickup with rear collision damage loaded on the flatbed"><source src="clips/collision.mp4" type="video/mp4"></video><figcaption>Collision tow at dusk</figcaption></figure>
       <figure class="clip"><video controls playsinline muted loop preload="none" poster="clips/recovery.jpg" width="576" height="1024" aria-label="Video: a truck down a riverbank, then a Jeep recovered from a forest road"><source src="clips/recovery.mp4" type="video/mp4"></video><figcaption>Off the road, back on the bed</figcaption></figure>
@@ -772,8 +774,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h2>What customers say</h2>
       <p>Real customer reviews, each linked to the original.</p>
     </div>
-    <div class="rv-rail">
-      <div class="platforms rv" id="rvTrack" tabindex="0" aria-label="Customer reviews, scroll sideways for more">
+    <div class="cf cf-reviews" tabindex="0" aria-label="Customer reviews. Swipe sideways for more.">
         <a class="review" href="https://www.yelp.com/not_recommended_reviews/aguirres-towing-and-recovery-sherwood" target="_blank" rel="noopener">
           <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
           <blockquote>&ldquo;&hellip;They kept me updated on their ETA, loaded my vehicle carefully with zero damage.&rdquo;</blockquote>
@@ -810,37 +811,8 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
           <span class="review-by"><strong>LC C.</strong><span>Mar 25, 2026 &middot; via Yelp</span></span>
           <span class="review-link"><img src="photos/review-source.svg" alt="" width="22" height="22">Read the full review on Yelp</span>
         </a>
-      </div>
-      <div class="rv-nav">
-        <button type="button" id="rvPrev" aria-label="Previous review"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="rv-dots" id="rvDots" aria-hidden="true"></div>
-        <button type="button" id="rvNext" aria-label="Next review"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
     </div>
   </div>
-<script>
-// Reviews: a sideways row. Swipe or use the arrows; it turns by itself every 5 seconds while on screen,
-// pauses under the mouse, and stops for good once someone touches it. No motion if they ask for reduced motion.
-(function(){
-  var t=document.getElementById('rvTrack');if(!t)return;
-  var cards=t.children,dots=document.getElementById('rvDots'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=0,seen=false,stopped=reduce;
-  function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:t.clientWidth}
-  function pages(){return Math.max(1,Math.round((t.scrollWidth-t.clientWidth)/step())+1)}
-  function cur(){return Math.min(pages()-1,Math.round(t.scrollLeft/step()))}
-  function go(i){var n=pages();i=(i+n)%n;t.scrollTo({left:i*step(),behavior:reduce?'auto':'smooth'})}
-  function paint(){var n=pages(),c=cur();if(dots.children.length!==n){dots.innerHTML='';for(var i=0;i<n;i++)dots.appendChild(document.createElement('span'))}
-    Array.prototype.forEach.call(dots.children,function(d,i){d.className=i===c?'on':''})}
-  function stop(){stopped=true;clearInterval(timer)}
-  function run(){clearInterval(timer);if(!stopped&&seen&&pages()>1)timer=setInterval(function(){go(cur()+1)},5000)}
-  document.getElementById('rvPrev').addEventListener('click',function(){stop();go(cur()-1)});
-  document.getElementById('rvNext').addEventListener('click',function(){stop();go(cur()+1)});
-  ['pointerdown','wheel','touchstart','keydown'].forEach(function(e){t.addEventListener(e,stop,{passive:true})});
-  t.addEventListener('mouseenter',function(){clearInterval(timer)});t.addEventListener('mouseleave',run);
-  t.addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});
-  window.addEventListener('resize',paint);paint();
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;run()},{threshold:.5}).observe(t);
-})();
-</script>
 </section>
 
 <section class="section" id="location">
@@ -961,6 +933,39 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
   <a class="cb-order" href="/quote/">Order a tow</a>
   <a class="cb-call" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
 </div>
+
+<script>
+// Sideways rows (reviews, job photos, videos): swipe, or drag with a mouse. The middle one is full size and the
+// ones beside it sit back. Reviews and photos turn by themselves while on screen (data-every, ms; 0 = never),
+// pause while someone touches them and pick up again a few seconds later. No motion with reduced motion on.
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cf').forEach(function(t){
+    var items=t.children,every=t.dataset.every===undefined?5000:+t.dataset.every,seen=false,held=false,idle=0,drag=null;
+    function mid(it){return it.offsetLeft+it.offsetWidth/2}
+    function idx(){var c=t.scrollLeft+t.clientWidth/2,b=0,bd=1e9;for(var i=0;i<items.length;i++){var d=Math.abs(mid(items[i])-c);if(d<bd){bd=d;b=i}}return b}
+    function paint(){var c=t.scrollLeft+t.clientWidth/2;for(var i=0;i<items.length;i++){var it=items[i],d=Math.min(1,Math.abs(mid(it)-c)/(it.offsetWidth||1));
+      it.style.transform=reduce?'':'scale('+(1-d*.12).toFixed(3)+')';it.style.opacity=(1-d*.45).toFixed(3)}}
+    function go(i){var it=items[(i+items.length)%items.length];t.scrollTo({left:mid(it)-t.clientWidth/2,behavior:reduce?'auto':'smooth'})}
+    function hold(){held=true;clearTimeout(idle)}
+    function release(){clearTimeout(idle);idle=setTimeout(function(){held=false},4000)}
+    t.addEventListener('touchstart',hold,{passive:true});t.addEventListener('touchend',release);
+    t.addEventListener('mouseenter',hold);t.addEventListener('mouseleave',release);
+    t.addEventListener('focusin',hold);t.addEventListener('focusout',release);
+    t.addEventListener('wheel',function(){hold();release()},{passive:true});
+    t.addEventListener('play',hold,true);t.addEventListener('pause',release,true);
+    // mouse drag (phones and trackpads scroll natively)
+    t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('video'))return;drag={x:e.clientX,s:t.scrollLeft,moved:false};t.classList.add('dragging');e.preventDefault()});
+    window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;t.scrollLeft=drag.s-dx});
+    window.addEventListener('pointerup',function(){if(!drag)return;var moved=drag.moved;drag=null;t.classList.remove('dragging');go(idx());
+      if(moved)t.addEventListener('click',function k(ev){ev.preventDefault();ev.stopPropagation();t.removeEventListener('click',k,true)},true)});
+    t.addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});
+    window.addEventListener('resize',paint);paint();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.4}).observe(t);else seen=true;
+    if(every>0&&!reduce&&items.length>1)setInterval(function(){if(seen&&!held&&!drag&&!document.hidden)go(idx()+1)},every);
+  });
+})();
+</script>
 
 <script>
 (function(){
