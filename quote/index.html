@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Get a Tow Price | Aguirre's Towing and Recovery</title>
+<title>Order a Tow | Aguirre's Towing and Recovery</title>
 <meta name="description" content="Enter your pickup and drop-off and get a flat tow price from Aguirre's Towing in Sherwood, Oregon. Pay online and we roll.">
 <link rel="canonical" href="https://aguirrestowing.com/quote/">
 <meta name="color-scheme" content="dark">
@@ -43,16 +43,25 @@ main{padding:28px 0 56px}
 .lede{color:var(--ink-2);margin:.7rem 0 1.5rem}
 form{display:grid;gap:1.05rem}
 label,.lab{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
-input[type=text],input[type=tel],input[type=email],textarea{resize:vertical;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.85rem .9rem}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea{resize:vertical;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.85rem .9rem}
 input::placeholder,textarea::placeholder{color:#6f7a8a}
 .opt{color:var(--ink-2);font-weight:400}
 input:focus,textarea:focus{border-color:var(--accent);outline:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+input[type=date]{min-height:3.2rem;-webkit-appearance:none;appearance:none}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background-color:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.85rem 2.4rem .85rem .9rem;min-height:3.2rem;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a3adba' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center}
+select:focus{border-color:var(--accent);outline:none}
+select:disabled{color:#6f7a8a}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+.when label{font-weight:500;font-size:.85rem;color:var(--ink-2);margin-bottom:.25rem}
+/* one segmented switch per question: the picked half is filled, the other is plain text; yellow stays for the main buttons */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
 .seg label{margin:0;position:relative}
 .seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:.8rem .5rem;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:600;cursor:pointer}
-.seg input:checked+span{border-color:var(--accent);color:var(--accent)}
-.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.seg span{display:block;text-align:center;padding:.72rem .4rem;border-radius:8px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color .15s,color .15s}
+.seg input:checked+span{background:#2b3548;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.seg span{transition:none}}
 .ac{position:relative}
 .ac ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .ac li{padding:.6rem .7rem;border-radius:7px;cursor:pointer;line-height:1.3}
@@ -107,16 +116,35 @@ body.locked{overflow:hidden}
 <div class="wrap">
 
   <section id="paid" hidden>
-    <h1>You're paid up.</h1>
-    <p class="lede">We got your request and the payment. We'll call or text you shortly to confirm the truck is on its way. Stripe emails you the receipt.</p>
+    <h1 id="paidH">You're paid up.</h1>
+    <p class="lede" id="paidMsg">We got your request and the payment. We'll call or text you shortly to confirm the truck is on its way. Stripe emails you the receipt.</p>
     <div class="cta-row"><a class="btn btn-accent btn-lg" href="tel:+19713290201">Call (971) 329-0201</a><a class="btn btn-outline btn-lg" href="/">Back to the site</a></div>
   </section>
 
   <section id="ask">
-    <h1>Get a tow price</h1>
-    <p class="lede">Flat $170, plus $5 a mile from pickup to drop-off. Type the details, see the price, pay, and we roll.</p>
+    <h1>Order a tow</h1>
+    <p class="lede">$170 flat plus $5 a mile. See your price before you&nbsp;pay.</p>
 
     <form id="f" novalidate>
+      <div>
+        <div class="lab" id="whenLab">When do you need it?</div>
+        <div class="seg" role="radiogroup" aria-labelledby="whenLab">
+          <label><input type="radio" name="when" value="now" checked><span>As soon as possible</span></label>
+          <label><input type="radio" name="when" value="later"><span>Schedule pickup</span></label>
+        </div>
+        <div class="when" id="whenWrap" hidden>
+          <div><label for="wdate">Day</label><input id="wdate" type="date"></div>
+          <div><label for="wtime">Pick up time</label><select id="wtime" aria-describedby="timeErr" disabled><option value="">Loading...</option></select></div>
+        </div>
+        <p class="err hint" id="timeErr" role="alert" hidden></p>
+      </div>
+
+      <div class="ac" data-field="pickup">
+        <label for="pickup">Pick up address</label>
+        <input id="pickup" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickup-l" placeholder="Start typing the address" enterkeyhint="next" required>
+        <ul id="pickup-l" role="listbox" hidden></ul>
+      </div>
+
       <div>
         <div class="lab" id="whereLab">Where is it going?</div>
         <div class="seg" role="radiogroup" aria-labelledby="whereLab">
@@ -124,12 +152,6 @@ body.locked{overflow:hidden}
           <label><input type="radio" name="dest" value="yard"><span>To our yard</span></label>
         </div>
         <p class="hint" id="yardHint" hidden>Our yard is in Sherwood. Storage is $20 a day, billed when you pick the vehicle up.</p>
-      </div>
-
-      <div class="ac" data-field="pickup">
-        <label for="pickup">Pick up address</label>
-        <input id="pickup" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickup-l" placeholder="Start typing the address" enterkeyhint="next" required>
-        <ul id="pickup-l" role="listbox" hidden></ul>
       </div>
 
       <div class="ac" data-field="dropoff" id="dropWrap">
@@ -190,7 +212,7 @@ body.locked{overflow:hidden}
       <div><dt>Tow, flat</dt><dd>$170</dd></div>
       <div><dt id="milesLab"></dt><dd id="milesAmt"></dd></div>
     </dl>
-    <p class="route"><b>From:</b> <span id="rFrom"></span><br><b>To:</b> <span id="rTo"></span></p>
+    <p class="route"><b>When:</b> <span id="rWhen"></span><br><b>From:</b> <span id="rFrom"></span><br><b>To:</b> <span id="rTo"></span></p>
     <p class="hint" id="storeNote" hidden>Storage at our yard is $20 a day, billed when you pick the vehicle up. It is not in this total.</p>
     <div id="payarea" class="loading">
     <div id="skel" aria-hidden="true"></div>
@@ -210,7 +232,12 @@ body.locked{overflow:hidden}
   var $=function(id){return document.getElementById(id)};
   var sections=['paid','ask','far'];
   function show(id){sections.forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
-  if(/[?&]paid=1/.test(location.search)&&!/redirect_status=(failed|canceled)/.test(location.search)){show('paid');return}
+  // Paid. A scheduled tow says when, from the page itself or from Stripe's redirect back.
+  function showPaid(when){
+    if(when){$('paidH').textContent="You're booked.";$('paidMsg').textContent='We got your payment. Your pick up is '+when+'. Stripe emails you the receipt.'}
+    show('paid');
+  }
+  if(/[?&]paid=1/.test(location.search)&&!/redirect_status=(failed|canceled)/.test(location.search)){var wm=location.search.match(/[?&]when=([^&]*)/);var wt='';try{wt=wm?decodeURIComponent(wm[1].replace(/\+/g,' ')).slice(0,40):''}catch(x){}showPaid(wt);return}
 
   var chosen={pickup:null,dropoff:null}, quote=null, stripe=null, elements=null, who=null, picked=false;
   var yard=function(){return document.querySelector('input[name=dest]:checked').value==='yard'};
@@ -248,6 +275,43 @@ body.locked{overflow:hidden}
   }
   auto('pickup');auto('dropoff');
 
+  // When: as soon as possible, or a day and a time picked from a list: the whole day, every 15 minutes.
+  // Times that can't be booked are greyed out with the reason (booked, too soon, passed), so they can't be picked.
+  var later=function(){return document.querySelector('input[name=when]:checked').value==='later'};
+  var asked=false, tmins=null;
+  function hhmm(m){var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
+  function toMin(v){var p=String(v).split(':');return p.length===2?(+p[0])*60+(+p[1]):null}
+  function timeErr(msg){var e=$('timeErr');e.textContent=msg||'';e.hidden=!msg}
+  function checkTime(quiet){
+    var v=$('wtime').value;tmins=v?toMin(v):null;
+    if(tmins==null){if(!quiet)timeErr($('wtime').disabled||!$('wtime').querySelector('option:not([disabled])[value]:not([value=""])')?'No open times this day. Pick another day.':'Pick a pick up time.');return false}
+    timeErr('');return true;
+  }
+  function showOpen(j){
+    var sel=$('wtime'),d=$('wdate'),keep=sel.value;
+    sel.innerHTML='';
+    if(!j||!j.ok){sel.disabled=true;sel.add(new Option('Could not load times',''));timeErr('Could not load open times. Call (971) 329-0201.');return}
+    d.min=j.today;d.max=j.max;if(!d.value)d.value=j.date;
+    if(!j.times.length){sel.disabled=true;sel.add(new Option('No open times',''));timeErr('Pick a day within the next 30 days.');tmins=null;return}
+    sel.disabled=false;sel.add(new Option('Pick a time',''));
+    j.times.forEach(function(t){var o=new Option(t.label+(t.off?' ('+t.off+')':''),t.v);o.disabled=!!t.off;sel.add(o)});
+    var openNow=j.times.filter(function(t){return !t.off});
+    if(!openNow.length){sel.value='';tmins=null;timeErr('No open times this day. Pick another day.');return}
+    // keep their choice when it is still open on the new list; say so when it is not
+    if(keep&&openNow.some(function(t){return t.v===keep})){sel.value=keep;timeErr('')}
+    else if(keep){sel.value='';tmins=null;timeErr('That time is not open on this day. Pick another time.')}
+    else timeErr('');
+  }
+  function loadOpen(date){
+    var sel=$('wtime');sel.disabled=true;
+    return fetch(API+'/api/slots'+(date?'?date='+encodeURIComponent(date):'')).then(function(r){return r.json()}).then(showOpen).catch(function(){showOpen(null)});
+  }
+  function syncWhen(){var l=later();$('whenWrap').hidden=!l;if(!l)timeErr('');else if(!asked){asked=true;loadOpen('')}}
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=when]'),function(r){r.addEventListener('change',syncWhen)});
+  $('wdate').addEventListener('change',function(){if($('wdate').value)loadOpen($('wdate').value)});
+  $('wtime').addEventListener('change',function(){checkTime(true)});
+  function taken(err){loadOpen($('wdate').value);fail(err,'Someone just booked close to that time. Pick another time.')}
+
   function syncDest(){var y=yard();$('dropWrap').hidden=y;$('yardHint').hidden=!y}
   Array.prototype.forEach.call(document.querySelectorAll('input[name=dest]'),function(r){r.addEventListener('change',syncDest)});
   Array.prototype.forEach.call(document.querySelectorAll('[data-back]'),function(b){b.addEventListener('click',function(){show('ask')})});
@@ -256,6 +320,12 @@ body.locked{overflow:hidden}
   function loadStripe(){return stripeJs||(stripeJs=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://js.stripe.com/endive/stripe.js';s.onload=ok;s.onerror=function(){stripeJs=null;no()};document.head.appendChild(s)}))}
 
   function fail(el,msg){el.textContent=msg;el.hidden=false}
+  function retUrl(){return location.origin+'/quote/?paid=1'+(quote&&quote.when?'&when='+encodeURIComponent(quote.when):'')}
+  // A scheduled payment left open too long can lose its hour to the next customer; Stripe then refuses it.
+  function payMsg(r){
+    if(r.error&&r.error.code==='payment_intent_unexpected_state'&&quote&&quote.when)return 'This time was held for 20 minutes and has now been booked by someone else. You were not charged. Close this and pick another time.';
+    return (r.error&&r.error.message)||'The payment did not go through. Try again or call (971) 329-0201.';
+  }
   function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('locked');$('pe').innerHTML='';$('eceA').innerHTML='';elements=null}
   $('sheetX').addEventListener('click',closeSheet);
   $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
@@ -268,6 +338,7 @@ body.locked{overflow:hidden}
     $('milesLab').textContent=q.miles+(q.miles===1?' mile':' miles')+' at $5';
     $('milesAmt').textContent=money(q.mileage);
     $('rFrom').textContent=q.pickup;$('rTo').textContent=q.yard?'Our yard, 25400 SW Grahams Ferry Rd, Sherwood':q.drop;
+    $('rWhen').textContent=q.when||'As soon as possible';
     $('storeNote').hidden=!q.yard;$('err2').hidden=true;
     var b=$('pay');b.disabled=false;picked=false;b.classList.add('dim');b.textContent='Pay '+money(q.total); // stays dim until a payment option is picked
     stripe=Stripe(pay.pk);
@@ -312,10 +383,10 @@ body.locked{overflow:hidden}
     x.on('ready',function(e){var on=!!e.availablePaymentMethods;box.classList.toggle('has',on);$('or').hidden=!on;loaded()});
     x.on('confirm',function(){
       var err=$('err2');err.hidden=true;
-      stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:location.origin+'/quote/?paid=1'}}).then(function(r){
+      stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:retUrl()}}).then(function(r){
         var st=r.paymentIntent&&r.paymentIntent.status;
-        if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();show('paid');return}
-        fail(err,(r.error&&r.error.message)||'The payment did not go through. Try again or call (971) 329-0201.');
+        if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();showPaid(quote.when);return}
+        fail(err,payMsg(r));
       });
     });
     x.mount('#eceA');
@@ -323,6 +394,12 @@ body.locked{overflow:hidden}
 
   $('f').addEventListener('submit',function(e){
     e.preventDefault();var err=$('err');err.hidden=true;
+    var when=null;
+    if(later()){
+      var wd=$('wdate').value;
+      if(!wd||!checkTime(false)){$('wtime').focus();return fail(err,$('timeErr').hidden?'Pick a day and a time, or choose As soon as possible.':$('timeErr').textContent)}
+      when={date:wd,time:hhmm(tmins)};
+    }
     var name=$('name').value.trim(), vehicle=$('vehicle').value.trim(), phone=$('phone').value.trim(), email=$('email').value.trim();
     if(!chosen.pickup)return fail(err,'Pick the pick up address from the list.');
     if(!yard()&&!chosen.dropoff)return fail(err,'Pick the drop off address from the list.');
@@ -334,15 +411,17 @@ body.locked{overflow:hidden}
     var go=$('go');go.disabled=true;go.textContent='Getting your price...';
     function reset(){go.disabled=false;go.textContent='Get my price'}
     var post=function(path,body){return fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})};
-    post('/api/quote',{yard:yard(),pickup:chosen.pickup,dropoff:yard()?null:chosen.dropoff,vehicle:vehicle,notes:$('notes').value.trim(),name:name,phone:phone,email:email,test:(location.search.match(/[?&]t=([\w-]+)/)||[])[1]})
+    post('/api/quote',{yard:yard(),pickup:chosen.pickup,dropoff:yard()?null:chosen.dropoff,vehicle:vehicle,notes:$('notes').value.trim(),name:name,phone:phone,email:email,when:when,test:(location.search.match(/[?&]t=([\w-]+)/)||[])[1]})
     .then(function(q){
       if(q.ok)return Promise.all([post('/api/checkout',{token:q.token}),loadStripe()]).then(function(r){
         reset();
         if(r[0].ok&&r[0].clientSecret&&r[0].pk)openSheet(q,r[0]);
+        else if(r[0].reason==='slot_taken')taken(err);
         else fail(err,'We could not open the payment. Please call (971) 329-0201.');
       }).catch(function(){reset();closeSheet();fail(err,'We could not open the payment. Please call (971) 329-0201.');
       });
       reset();
+      if(q.reason==='slot_taken')return taken(err);
       if(q.reason==='far'){$('farMsg').textContent='The '+(q.which==='pickup'?'pick up':'drop off')+' address is more than 20 miles from our yard, so we quote it on the phone.';show('far');return}
       if(q.reason==='pickup_not_found'||q.reason==='dropoff_not_found')return fail(err,'We could not find that address. Pick it from the list again.');
       fail(err,'Something went wrong getting the price. Please call (971) 329-0201.');
@@ -355,12 +434,12 @@ body.locked{overflow:hidden}
     // Still dim: let Stripe check the card fields and mark what is missing.
     if(!picked){elements.submit().then(function(r){if(r.error){fail(err,'Choose how you want to pay and fill in the details.')}else{picked=true;b.classList.remove('dim');b.click()}});return}
     b.disabled=true;b.textContent='Paying...';
-    stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:location.origin+'/quote/?paid=1'}})
+    stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:retUrl()}})
     .then(function(r){
       var st=r.paymentIntent&&r.paymentIntent.status;
-      if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();show('paid');return}
+      if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();showPaid(quote.when);return}
       b.disabled=false;b.textContent=label;
-      fail(err,(r.error&&r.error.message)||'The payment did not go through. Try again or call (971) 329-0201.');
+      fail(err,payMsg(r));
     }).catch(function(){b.disabled=false;b.textContent=label;fail(err,'No connection. Please try again.')});
   });
 })();

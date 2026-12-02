@@ -368,8 +368,8 @@ img,video{max-width:100%}
 /* Fixed call bar (phones and tablets) */
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--night);border-top:1px solid var(--night-line);box-shadow:0 -6px 20px rgba(0,0,0,.22);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:1.05rem;line-height:1;padding:1.05rem .75rem;white-space:nowrap;min-width:0}
-.callbar .cb-call{flex:1.35;background:var(--accent);color:var(--on-accent)}
-.callbar .cb-quote{color:var(--on-night)}
+.callbar .cb-order{flex:1.35;background:var(--accent);color:var(--on-accent)}
+.callbar .cb-call{color:var(--on-night)}
 .callbar .icon{width:1.2em;height:1.2em}
 @media (min-width:1000px){.callbar{display:none}}
 </style>
@@ -574,9 +574,8 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h1>24-hour towing in Sherwood. <span>We tow it. <span>We fix it.</span></span></h1>
       <p class="lede">One company for the whole job: flatbed towing, roadside help and recovery around Sherwood, Tualatin, Tigard, Newberg and Wilsonville, plus our own shop for mechanical repair, body work and paint. One call covers the tow and the repair, and you get one flat price and an ETA before the truck moves.</p>
       <div class="cta-row">
-        <a class="btn btn-accent btn-lg" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (971) 329-0201</a>
-        <a class="btn btn-ghost btn-lg" href="sms:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Text us</a>
-        <a class="btn btn-ghost btn-lg" href="/quote/">Get a price online</a>
+        <a class="btn btn-accent btn-lg" href="/quote/">Order a tow</a>
+        <a class="btn btn-ghost btn-lg" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (971) 329-0201</a>
       </div>
       <ul class="trust">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Licensed and insured</li>
@@ -700,15 +699,14 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h2>Honest, fair pricing.</h2>
       <p class="lede">Towing has a reputation for surprise bills. We don't work that way. You get one fair price before the truck moves, and you're welcome to compare it.</p>
       <ul class="ptiles">
-        <li class="ptile"><h3>Quoted before we roll</h3><p>Type the pick up and drop off on our price page and you see the full price right away: $170 plus $5 a mile. Or call and we quote it on the phone. One price, not a range.</p></li>
+        <li class="ptile"><h3>Quoted before we roll</h3><p>Type the pick up and drop off on our order page and you see the full price right away: $170 plus $5 a mile. Or call and we quote it on the phone. One price, not a range.</p></li>
         <li class="ptile"><h3>No add-ons at drop-off</h3><p>Hook-up and mileage are in the quote. Nothing gets tacked on when the truck arrives or when the car comes off the bed.</p></li>
         <li class="ptile"><h3>Storage at our yard</h3><p>$20 a day, billed when you pick the vehicle up. Fenced, gated lot in Sherwood.</p></li>
-        <li class="ptile"><h3>Pay online or at the scene</h3><p>Pay first on our price page with Apple Pay, Google Pay or card, or call and pay by card or cash at the scene. Receipt emailed or texted.</p></li>
+        <li class="ptile"><h3>Pay online or at the scene</h3><p>Pay first on our order page with Apple Pay, Google Pay or card, or call and pay by card or cash at the scene. Receipt emailed or texted.</p></li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-accent" href="/quote/">Get a price online</a>
+        <a class="btn btn-accent" href="/quote/">Order a tow</a>
         <a class="btn btn-ghost" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call for a price</a>
-        <a class="btn btn-ghost" href="sms:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Text us</a>
       </div>
       <p class="note">Our Yelp reviews mention the price. <a href="#reviews">Read them</a>.</p>
     </div>
@@ -850,7 +848,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
         <a class="btn btn-accent btn-lg" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
         <a class="btn btn-ghost btn-lg" href="sms:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Send a text</a>
       </div>
-      <p class="later"><strong>Need a tow later, not now?</strong> <a href="sms:+19713290201">Text us</a> the pickup, the drop-off, the vehicle, and when. We reply with a flat price and set a time.</p>
+      <p class="later"><strong>Need a tow later, not now?</strong> <a href="/quote/">Order online</a> and pick the day and time. You see the price before you pay.</p>
     </div>
     <dl class="details">
       <div><dt>Hours</dt><dd>24 hours, every day, including holidays</dd></div>
@@ -892,8 +890,8 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
 </footer>
 
 <div class="callbar">
-  <a class="cb-call" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (971) 329-0201</a>
-  <a class="cb-quote" href="sms:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Text us</a>
+  <a class="cb-order" href="/quote/">Order a tow</a>
+  <a class="cb-call" href="tel:+19713290201"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
 </div>
 
 <script>
