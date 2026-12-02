@@ -277,7 +277,9 @@ img,video{max-width:100%}
 /* the row runs the full width of the screen, so side cards end at the screen edge, not at the content edge */
 .cf{width:100vw;margin-left:calc(50% - 50vw)}
 body{overflow-x:clip}
-.cf>*{flex:0 0 var(--cf-w);min-width:0;scroll-snap-align:center;transition:transform .3s ease;transform-origin:center}
+.cf>*{position:relative;flex:0 0 var(--cf-w);min-width:0;scroll-snap-align:center;transform-origin:center}
+/* side items a little darker: a thin dark layer (cheap to redraw) instead of a filter on the picture */
+.cf>*::after{content:"";position:absolute;inset:0;border-radius:14px;background:#000;opacity:var(--cf-shade,0);pointer-events:none}
 .cf img{-webkit-user-drag:none}
 .cf.dragging{scroll-snap-type:none;cursor:grabbing}
 .cf.dragging>*{transition:none}
@@ -945,26 +947,35 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
 // Swipe, or drag with a mouse. The middle item is full size, the ones beside it sit slightly back and a little darker.
 // It turns by itself every 5 seconds while on screen, pauses while someone touches it, then carries on.
 // A video plays (muted) while it is in the middle and gets a little longer before the row moves on.
+// Smoothness: 5 copies (a fast fling never reaches an empty end), every picture loads before the row is reached,
+// the loop only jumps back once the finger is off and the row has stopped, and only the items near the middle are restyled.
 (function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,COPIES=2; // copies on each side of the real set
   document.querySelectorAll('.cf').forEach(function(t){
     var orig=Array.prototype.slice.call(t.children),n=orig.length;if(n<2)return;
-    // three copies side by side; the page starts in the middle copy and quietly jumps back to it near either end
     function copy(){var f=document.createDocumentFragment();orig.forEach(function(el){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('inert','');
       c.querySelectorAll('a,video').forEach(function(x){x.setAttribute('tabindex','-1')});f.appendChild(c)});return f}
-    t.insertBefore(copy(),t.firstChild);t.appendChild(copy());
-    var items=t.children,seen=false,held=false,idle=0,drag=null,settle=0,every=5000;
+    for(var k=0;k<COPIES;k++){t.insertBefore(copy(),t.firstChild);t.appendChild(copy())}
+    var items=t.children,first=COPIES*n,seen=false,held=false,touching=false,idle=0,drag=null,settle=0,every=5000,last=[],warmed=false;
     function mid(it){return it.offsetLeft+it.offsetWidth/2}
-    function idx(){var c=t.scrollLeft+t.clientWidth/2,b=0,bd=1e9;for(var i=0;i<items.length;i++){var d=Math.abs(mid(items[i])-c);if(d<bd){bd=d;b=i}}return b}
+    function idx(){var c=t.scrollLeft+t.clientWidth/2,w=items[1].offsetLeft-items[0].offsetLeft,g=Math.round((c-mid(items[0]))/w);return Math.max(0,Math.min(items.length-1,g))}
     function center(i,smooth){t.scrollTo({left:mid(items[i])-t.clientWidth/2,behavior:smooth&&!reduce?'smooth':'auto'})}
     function setW(){return items[n].offsetLeft-items[0].offsetLeft}
-    function rebase(){var i=idx();if(i<n)t.scrollLeft+=setW();else if(i>=2*n)t.scrollLeft-=setW()}
+    // jump back to the same picture in the real set (same layout, so nothing visibly moves)
+    function rebase(){if(touching||drag)return;var k=Math.floor(idx()/n)-COPIES;if(k)t.scrollLeft-=k*setW()}
+    // load every picture in the row (and its copies) before it is reached, so a fast swipe never shows an empty frame
+    function warm(){if(warmed)return;warmed=true;t.querySelectorAll('img').forEach(function(im){im.loading='eager';if(im.decode)im.decode().catch(function(){})})}
+    function style(i,d){var s=reduce?1:(1-d*.1),sh=(d*.3);if(last[i]&&last[i][0]===s&&last[i][1]===sh)return;last[i]=[s,sh];
+      var it=items[i];it.style.transform=reduce?'':'scale('+s.toFixed(3)+')';it.style.setProperty('--cf-shade',sh.toFixed(3))}
     function paint(){var c=t.scrollLeft+t.clientWidth/2,ci=idx();
-      for(var i=0;i<items.length;i++){var it=items[i],d=Math.min(1,Math.abs(mid(it)-c)/(it.offsetWidth||1));if(!reduce)it.style.transform='scale('+(1-d*.1).toFixed(3)+')';it.style.filter=d>.02?'brightness('+(1-d*.3).toFixed(3)+')':'';
-        var v=it.querySelector('video');if(v){if(i===ci&&seen){if(v.paused){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused)v.pause()}}}
+      for(var i=Math.max(0,ci-4);i<=Math.min(items.length-1,ci+4);i++){var it=items[i];style(i,Math.round(Math.min(1,Math.abs(mid(it)-c)/(it.offsetWidth||1))*100)/100)}
+      var vs=t.querySelectorAll('video');for(var j=0;j<vs.length;j++){var v=vs[j],on=seen&&v.closest('.cf>*')===items[ci];
+        if(on&&v.paused){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!on&&!v.paused)v.pause()}}
+    for(var i=0;i<items.length;i++)style(i,1);
     function hold(){held=true;clearTimeout(idle)}
     function release(){clearTimeout(idle);idle=setTimeout(function(){held=false},4000)}
-    t.addEventListener('touchstart',hold,{passive:true});t.addEventListener('touchend',release);
+    t.addEventListener('touchstart',function(){touching=true;hold()},{passive:true});
+    t.addEventListener('touchend',function(){touching=false;release()});t.addEventListener('touchcancel',function(){touching=false;release()});
     t.addEventListener('mouseenter',hold);t.addEventListener('mouseleave',release);
     t.addEventListener('focusin',hold);t.addEventListener('focusout',release);
     t.addEventListener('wheel',function(){hold();release()},{passive:true});
@@ -974,11 +985,15 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
     window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;t.scrollLeft=drag.s-dx});
     window.addEventListener('pointerup',function(){if(!drag)return;var moved=drag.moved;drag=null;t.classList.remove('dragging');center(idx(),true);
       if(moved)t.addEventListener('click',function k(ev){ev.preventDefault();ev.stopPropagation();t.removeEventListener('click',k,true)},true)});
-    t.addEventListener('scroll',function(){requestAnimationFrame(paint);clearTimeout(settle);settle=setTimeout(function(){if(!drag)rebase()},140)},{passive:true});
-    t.addEventListener('touchend',function(){setTimeout(rebase,600)});
-    window.addEventListener('resize',function(){center(n+(idx()%n),false);paint()});
-    center(n,false);paint();
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;paint()},{threshold:.4}).observe(t);else seen=true;
+    var raf=0;
+    t.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;paint()});clearTimeout(settle);settle=setTimeout(rebase,250)},{passive:true});
+    if('onscrollend' in window)t.addEventListener('scrollend',function(){clearTimeout(settle);rebase()});
+    window.addEventListener('resize',function(){var i=first+(idx()%n);last=[];for(var j=0;j<items.length;j++)style(j,1);center(i,false);paint()});
+    center(first,false);paint();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){if(es[0].isIntersecting)warm()},{rootMargin:'2000px 0px'}).observe(t);
+      new IntersectionObserver(function(es){seen=es[0].isIntersecting;paint()},{threshold:.4}).observe(t);
+    }else{seen=true;warm()}
     if(!reduce){var waited=0;setInterval(function(){
       if(!seen||held||drag||document.hidden)return;
       var it=items[idx()],v=it&&it.querySelector('video');
