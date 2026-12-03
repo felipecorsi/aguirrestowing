@@ -539,7 +539,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
   api_host:'https://us.i.posthog.com',
   defaults:'2026-05-30',
   person_profiles:'identified_only',
-  persistence:'memory',
+  persistence:'sessionStorage',
   autocapture:true,
   rageclick:false,
   capture_dead_clicks:false,
@@ -645,7 +645,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
     </div>
     <ul class="svc-grid">
       <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16V8.75A1.75 1.75 0 0 1 4.25 7H8.5l3 4h10v5"/><path d="M2.5 16h19"/><path d="M4.5 7V5.5h3.5V7"/><circle cx="7.5" cy="17" r="2.25" fill="var(--wheel)"/><circle cx="17" cy="17" r="2.25" fill="var(--wheel)"/></svg></span><div><h3>Flatbed towing</h3><p>Cars, trucks, SUVs and motorcycles ride on the bed, nothing drags. All-wheel drive, lowered and classic cars included.</p></div></li>
-      <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 9.5v4.5M12 17h.01"/></svg></span><div><h3>Accident towing</h3><p>From the scene to the shop or yard you choose, with an itemized receipt for your insurance.</p></div></li>
+      <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 9.5v4.5M12 17h.01"/></svg></span><div><h3>Accident towing</h3><p>From the scene to the shop or yard you choose, with an itemized invoice for your insurance claim.</p></div></li>
       <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.75"/><path d="M12 5.75v6.75"/><path d="M12 12.5a4.5 4.5 0 1 1-9 0v-1.5"/></svg></span><div><h3>Winch-outs and recovery</h3><p>Ditches, mud and soft shoulders, pulled out without adding to the damage.</p></div></li>
       <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5h9a4 4 0 0 0 0-8H9.5a3.5 3.5 0 0 1 0-7H17"/><circle cx="19.5" cy="3.5" r="1.75"/><circle cx="4" cy="18.5" r="1.75"/></svg></span><div><h3>Long-distance transport</h3><p>Scheduled moves anywhere in Oregon and into Washington. Project cars, auction runs, dealer pickups.</p></div></li>
       <li class="svc"><span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span><div><h3>Jump starts</h3><p>We get you started and tell you honestly if the battery needs replacing or just needed a boost.</p></div></li>
@@ -726,10 +726,10 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
       <h2>Honest, fair pricing.</h2>
       <p class="lede">Towing has a reputation for surprise bills. We don't work that way. You get one fair price before the truck moves, and you're welcome to compare it.</p>
       <ul class="ptiles">
-        <li class="ptile"><h3>Quoted before we roll</h3><p>Type the pick up and drop off on our order page and you see the full price right away: $170 plus $5 a mile. Or call and we quote it on the phone. One price, not a range.</p></li>
+        <li class="ptile"><h3>Quoted before we roll</h3><p>Type the pick up and drop off on our order page and you see your exact price right away, before you pay. Or call and we quote it on the phone. One price, not a range.</p></li>
         <li class="ptile"><h3>No add-ons at drop-off</h3><p>Hook-up and mileage are in the quote. Nothing gets tacked on when the truck arrives or when the car comes off the bed.</p></li>
         <li class="ptile"><h3>Storage at our yard</h3><p>$20 a day, billed when you pick the vehicle up. Fenced, gated lot in Sherwood.</p></li>
-        <li class="ptile"><h3>Pay online or at the scene</h3><p>Pay first on our order page with Apple Pay, Google Pay or card, or call and pay by card or cash at the scene. Receipt emailed or texted.</p></li>
+        <li class="ptile"><h3>Pay online or at the scene</h3><p>Pay first on our order page with Apple Pay, Google Pay or card, or call and pay by card or cash at the scene. Receipt emailed or texted, and an itemized invoice for your insurance claim if you need one.</p></li>
       </ul>
       <div class="cta-row">
         <a class="btn btn-accent" href="/quote/">Order a tow</a>
@@ -881,7 +881,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
     </div>
     <ul class="faq">
       <li><h3>How fast can you get to me?</h3><p>It depends on where you are and what's already on the board, so we give you a real ETA on the phone instead of a guess. Sherwood, Tualatin, and Tigard are usually quick. If we're running behind, we say so.</p></li>
-      <li><h3>Will my insurance or roadside plan cover this?</h3><p>Often, yes. Most plans reimburse a tow, a jump start, or a lockout. Call us first so you're not waiting on a call center, and we'll give you the itemized receipt your plan needs.</p></li>
+      <li><h3>Will my insurance or roadside plan cover this?</h3><p>Often, yes. Most plans reimburse a tow, a jump start, or a lockout. You pay us, then send your insurer our itemized invoice. Order online and you can make it right on your receipt with your claim number, VIN and plate. Paid on the phone or at the scene? Ask and we email it to you.</p></li>
       <li><h3>Will a flatbed damage my car?</h3><p>No. The whole car rides on the bed, so nothing drags or spins. It's the right way to move all-wheel drive, lowered, electric, and classic cars.</p></li>
       <li><h3>Can you take my car to the shop I choose?</h3><p>Always. You pick the shop. Our own mechanics at Aguirre's Mobile Auto Repair can look at it if you'd rather not shop around, but that's your choice, never a condition of the tow.</p></li>
             <li><h3>Do I have to be there when you pick up the car?</h3><p>No. If you can't be at the car, tell us where it is and where the keys are. We text you when it's loaded and again when it's dropped off.</p></li>
@@ -1013,8 +1013,8 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
 <script>
 (function(){
   var PHONE='+19713290201';
-  function track(name){try{
-    if(posthog.__loaded){posthog.capture(name,{},{send_instantly:true});return;}
+  function track(name,props){try{
+    if(posthog.__loaded){posthog.capture(name,props||{},{send_instantly:true,transport:'sendBeacon'});return;}
     navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/',new Blob([JSON.stringify({
       api_key:'phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',
       event:name,
@@ -1027,13 +1027,17 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
         $referrer:document.referrer||'$direct',
         $raw_user_agent:navigator.userAgent,
         $device_type:/Mobi|Android/i.test(navigator.userAgent)?'Mobile':'Desktop',
-        before_load:true
+        before_load:true,
+        spot:props&&props.spot
       }
     })],{type:'text/plain'}));
   }catch(x){}}
   document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="tel:"],a[href^="sms:"]');
-    if(a)track(a.getAttribute('href').indexOf('tel:')===0?'Call tapped':'Text tapped');
+    var a=e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="/quote"]');
+    if(!a)return;
+    var h=a.getAttribute('href'),s=a.closest('section[id]');
+    var spot=a.closest('.callbar')?'phone bar':a.closest('header')?'header':a.closest('footer')?'footer':s?s.id:'top';
+    track(h.indexOf('tel:')===0?'Call tapped':h.indexOf('sms:')===0?'Text tapped':'Order tapped',{spot:spot});
   });
   document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){track('Clip played');},{once:true});});
   var form=document.getElementById('qform');

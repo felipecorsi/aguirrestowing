@@ -117,7 +117,78 @@ body.locked{overflow:hidden}
 .rc .amt dd{text-align:right}
 .rc .grand dt,.rc .grand dd{color:var(--ink);font-weight:700}
 .receipt .hint{margin-top:.9rem}
+/* insurance invoice: a row on the paid screen that opens a short form */
+.ins{margin:0 0 1.3rem;padding:0;overflow:hidden}
+.ins-open{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 1.2rem;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ins-open b{display:block;font-weight:700}
+.ins-open small{display:block;color:var(--ink-2);font-size:.9rem;margin-top:.15rem}
+.ins-open svg{width:14px;height:14px;flex:none;color:var(--ink-2);transition:transform .15s}
+.ins-open[aria-expanded=true] svg{transform:rotate(180deg)}
+#insF{padding:0 1.2rem 1.2rem}
+#insF input{text-transform:none}
+#vin,#plate{text-transform:uppercase}
+#vin::placeholder,#plate::placeholder{text-transform:none}
+/* the invoice itself: white paper, printed or saved as a PDF */
+#invWrap{background:#e9ebef;min-height:100vh;color:#111827}
+.inv-bar{position:sticky;top:0;z-index:5;display:flex;gap:.6rem;justify-content:center;padding:.7rem max(16px,env(safe-area-inset-left,0px));background:var(--night)}
+.inv-bar .btn{width:auto;flex:1;max-width:240px;padding:.85rem 1rem}
+.inv{max-width:8.5in;margin:1rem auto 3rem;background:#fff;padding:clamp(18px,5vw,.6in);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;box-shadow:0 6px 30px rgba(0,0,0,.12)}
+.inv-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 1.5rem;padding-bottom:1rem;border-bottom:3px solid #b3141c}
+.inv-biz img{height:58px;width:auto;margin-bottom:.5rem}
+.inv-biz p,.inv-box p{color:#5b6473;font-size:13px;line-height:1.5}
+.inv-biz b{color:#111827}
+.inv-title{text-align:right;margin-left:auto}
+.inv-title h2{margin:0 0 .4rem;font-size:28px;letter-spacing:.06em;color:#0b1220}
+.inv-meta{display:grid;grid-template-columns:auto auto;gap:.15rem .7rem;font-size:13px}
+.inv-meta dt{color:#5b6473;text-align:right}
+.inv-meta dd{margin:0;font-weight:600;text-align:right}
+.inv-paid{display:inline-block;margin-top:.55rem;padding:.2rem .65rem;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;background:#e3f6ea;color:#127a3b}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 1.6rem;margin:1.2rem 0}
+.inv-box h3{margin:0 0 .4rem;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#b3141c}
+.inv-box dl{margin:0;display:grid;gap:.15rem}
+.inv-box dl div{display:grid;grid-template-columns:6.4rem 1fr;gap:.6rem;font-size:13.5px}
+.inv-box dt{color:#5b6473}
+.inv-box dd{margin:0;overflow-wrap:anywhere}
+.inv table{width:100%;border-collapse:collapse;font-size:13.5px}
+.inv th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#5b6473;border-bottom:1.5px solid #111827;padding:.4rem}
+.inv td{border-bottom:1px solid #e3e6eb;padding:.45rem .4rem}
+.inv .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-sum{margin:1rem 0 0 auto;width:min(100%,20rem);font-size:14px}
+.inv-sum div{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.inv-sum .g{border-top:1.5px solid #111827;margin-top:.3rem;padding-top:.5rem;font-weight:800;font-size:16px}
+.inv-sum .bal{background:#f6f7f9;padding:.45rem .6rem;border-radius:6px;font-weight:800;margin-top:.3rem}
+.inv-note{margin-top:1.2rem;font-size:13px;color:#5b6473}
+.inv-foot{margin-top:1.5rem;padding-top:.8rem;border-top:1px solid #e3e6eb;font-size:12px;color:#5b6473;text-align:center}
+body.inv-on>*:not(#invWrap){display:none!important}
+body.inv-on{background:#e9ebef}
+body.inv-on::before{display:none}
+/* page margin 0 = Chrome has no room for its date, title and web address lines; the margin lives on the paper instead */
+@page{size:Letter;margin:0}
+@media print{
+  body.inv-on,#invWrap{background:#fff}
+  .inv-bar{display:none!important}
+  .inv{max-width:none;margin:0;padding:.5in .55in;box-shadow:none}
+}
 </style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="rh ah uh hh ph init Uh Wh Nh qh Jh Ku Hh Zh Fh sd rd od ad ld ud capture getExtension Vh pr Bh zh calculateEventProperties dd register register_once register_for_session unregister unregister_for_session md Lh fd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync yd identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset bd shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty pd Xh createPersonProfile setInternalOrTestUser gd bh mh opt_in_capturing opt_out_capturing yh has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Kh debug Yu Fs getPageViewId captureTraceFeedback captureTraceMetric Ah".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
+  api_host:'https://us.i.posthog.com',
+  defaults:'2026-05-30',
+  person_profiles:'identified_only',
+  persistence:'sessionStorage',
+  autocapture:false,
+  rageclick:false,
+  capture_dead_clicks:false,
+  capture_heatmaps:false,
+  capture_performance:false,
+  capture_exceptions:false,
+  disable_session_recording:true,
+  disable_surveys:true,
+  advanced_disable_flags:true,
+  before_send:function(ev){try{[ev.properties,ev.$set,ev.$set_once].forEach(function(o){if(o)for(var k in o){var v=o[k];if(typeof v==='string'&&/^https?:\/\//.test(v)&&v.indexOf('?')>-1)o[k]=v.split('?')[0]}})}catch(x){}return ev}
+});
+</script>
 </head>
 <body>
 <header>
@@ -141,12 +212,31 @@ body.locked{overflow:hidden}
       <p class="hint" id="rcStore" hidden>Storage at our yard is $20 a day, billed when you pick the vehicle up.</p>
       <p class="hint" id="rcFoot"></p>
     </div>
+    <div class="card ins" id="ins" hidden>
+      <button class="ins-open" id="insOpen" type="button" aria-expanded="false" aria-controls="insF"><span><b>Insurance claim?</b><small>Get an itemized invoice to send your insurer.</small></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <form id="insF" hidden novalidate>
+        <div><label for="insurer">Insurance company</label><input id="insurer" type="text" maxlength="80" autocomplete="off" placeholder="State Farm, GEICO, Progressive"></div>
+        <div><label for="claim">Claim number <span class="opt">(if you have it)</span></label><input id="claim" type="text" maxlength="40" autocomplete="off"></div>
+        <div><label for="policy">Policy number <span class="opt">(optional)</span></label><input id="policy" type="text" maxlength="40" autocomplete="off"></div>
+        <div><label for="vin">VIN</label><input id="vin" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="On the dash or the driver door"></div>
+        <div><label for="plate">License plate and state</label><input id="plate" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123 OR"></div>
+        <p class="err" id="insErr" role="alert" hidden></p>
+        <button class="btn btn-accent btn-lg" id="insGo" type="submit">Make my invoice</button>
+        <p class="hint">Need it later instead? Call or text (971) 329-0201 and we email it to you.</p>
+      </form>
+    </div>
     <div class="cta-row"><a class="btn btn-accent btn-lg" href="tel:+19713290201">Call (971) 329-0201</a><a class="btn btn-outline btn-lg" href="/">Back to the site</a></div>
+  </section>
+
+  <section id="invask" hidden>
+    <h1>Insurance invoice</h1>
+    <p class="lede">Add your claim details and get an itemized invoice to save as a PDF and send your insurer.</p>
+    <div id="invSlot"></div>
   </section>
 
   <section id="ask">
     <h1>Order a tow</h1>
-    <p class="lede">$170 flat plus $5 a mile. See your price before you&nbsp;pay.</p>
+    <p class="lede">See your exact price before you&nbsp;pay.</p>
 
     <form id="f" novalidate>
       <div>
@@ -227,6 +317,26 @@ body.locked{overflow:hidden}
 </div>
 </main>
 
+<div id="invWrap" hidden>
+  <div class="inv-bar"><button class="btn btn-accent" id="invPdf" type="button">Save as PDF</button><button class="btn btn-outline" id="invBack" type="button">Back</button></div>
+  <article class="inv" id="inv">
+    <div class="inv-top">
+      <div class="inv-biz"><img src="/brand/logo-wide.png" width="538" height="196" alt="Aguirre's Towing"><p><b>Aguirre's Towing &amp; Recovery LLC</b><br>25400 SW Grahams Ferry Rd, Sherwood, OR 97140<br>(971) 329-0201 &middot; aguirrestowing.com@gmail.com<br>aguirrestowing.com</p></div>
+      <div class="inv-title"><h2>INVOICE</h2><dl class="inv-meta"><dt>Invoice no.</dt><dd id="ivNum"></dd><dt>Invoice date</dt><dd id="ivDate"></dd><dt>Paid on</dt><dd id="ivPaid"></dd></dl><span class="inv-paid">PAID IN FULL</span></div>
+    </div>
+    <div class="inv-grid">
+      <div class="inv-box"><h3>Bill to</h3><dl id="ivWho"></dl></div>
+      <div class="inv-box"><h3>Insurance</h3><dl id="ivIns"></dl></div>
+      <div class="inv-box"><h3>Vehicle</h3><dl id="ivCar"></dl></div>
+      <div class="inv-box"><h3>Service</h3><dl id="ivJob"></dl></div>
+    </div>
+    <table><thead><tr><th>Description</th><th class="n">Amount</th></tr></thead><tbody id="ivLines"></tbody></table>
+    <div class="inv-sum"><div class="g"><span>Total</span><span id="ivTotal"></span></div><div><span id="ivBy"></span><span id="ivPaidAmt"></span></div><div class="bal"><span>Balance due</span><span>$0.00</span></div></div>
+    <p class="inv-note" id="ivStore" hidden>Storage at our yard is $20 a day. It is billed separately when the vehicle is picked up and is not on this invoice.</p>
+    <p class="inv-foot">Paid in full before service. Thank you for choosing Aguirre's Towing &amp; Recovery.</p>
+  </article>
+</div>
+
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="total">
     <button class="sheet-x" type="button" id="sheetX" aria-label="Close">&times;</button>
@@ -253,13 +363,17 @@ body.locked{overflow:hidden}
 (function(){
   var API='https://aguirres-quote.aguirres-quote-worker.workers.dev';
   var $=function(id){return document.getElementById(id)};
-  var sections=['paid','ask','far'];
+  // PostHog: named steps only (never names, phones, emails, addresses, VIN or plate)
+  function ph(n,p){try{window.posthog&&posthog.capture(n,p||{})}catch(x){}}
+  document.addEventListener('click',function(e){if(e.target.closest('a[href^="tel:"]'))ph('Call tapped',{spot:'order page'})});
+  var sections=['paid','ask','far','invask'], paidPi=null, paidSecret=null, paidKey=null;
   function show(id){sections.forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
   // Paid: a short note, then the receipt (what they paid, when, from, to, vehicle, price lines), then Call or Back.
   // rc = the order as shown on the price sheet. It is kept in this tab while paying, so the receipt also
   // shows when the bank sends them away to approve the card and Stripe brings them back.
-  function showPaid(rc,ref){
+  function showPaid(rc,ref,secret){
     rc=rc||{};
+    if(ref&&secret){paidPi=ref;paidSecret=secret;$('ins').hidden=false}
     if(rc.when){$('paidH').textContent="You're booked.";$('paidMsg').textContent='Your pick up is '+rc.when+'.'}
     if(rc.total){
       var m=function(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
@@ -271,7 +385,7 @@ body.locked{overflow:hidden}
       rows.concat(lines).forEach(function(r,i){if(!r[1])return;var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
         if(i>=rows.length)d.className='amt'+(i===rows.length?' sum':'')+(r[0]==='Total paid'?' grand':'');dt.textContent=r[0];dd.textContent=r[1];d.appendChild(dt);d.appendChild(dd);dl.appendChild(d)});
       $('rcStore').hidden=!rc.yard;
-      $('rcFoot').textContent=(ref?'Reference '+String(ref).slice(-8).toUpperCase()+'. ':'')+(rc.email?'Stripe is emailing your receipt to '+rc.email+'.':'Stripe emails you the receipt.');
+      $('rcFoot').textContent=(ref?'Reference '+String(ref).slice(-8).toUpperCase()+'. ':'')+(rc.email?(rc.by==='ours'?'We are emailing your receipt to ':'Stripe is emailing your receipt to ')+rc.email+'.':'Stripe emails you the receipt.');
       $('receipt').hidden=false;
     }else{$('paidMsg').textContent+=' Stripe emails you the receipt.'}
     try{sessionStorage.removeItem('aq_rc')}catch(x){}
@@ -280,11 +394,22 @@ body.locked{overflow:hidden}
   if(/[?&]paid=1/.test(location.search)&&!/redirect_status=(failed|canceled)/.test(location.search)){
     var rc0=null;try{rc0=JSON.parse(sessionStorage.getItem('aq_rc'))}catch(x){}
     if(!rc0){var wm=location.search.match(/[?&]when=([^&]*)/);var wt='';try{wt=wm?decodeURIComponent(wm[1].replace(/\+/g,' ')).slice(0,40):''}catch(x){}rc0={when:wt}}
-    var pm=location.search.match(/[?&]payment_intent=(pi_\w+)/);
-    showPaid(rc0,pm&&pm[1]);return;
+    var pm=location.search.match(/[?&]payment_intent=(pi_\w+)/),sm=location.search.match(/[?&]payment_intent_client_secret=(pi_\w+_secret_\w+)/);
+    if(rc0&&rc0.total&&!/[?&]seen=1/.test(location.search))ph('Paid',{total_usd:rc0.total/100,scheduled:!!rc0.when,after_bank_check:true});
+    showPaid(rc0,pm&&pm[1],sm&&sm[1]);
+    try{history.replaceState(null,'',location.href.replace('paid=1','paid=1&seen=1'))}catch(x){} // a reload does not count it twice
+    setupInvoice();return;
   }
+  // The link in our receipt email: straight to the insurance invoice form for that payment.
+  var il=location.search.match(/[?&]inv=(pi_\w+)&k=([\w-]+)/);
+  if(il){
+    paidPi=il[1];paidKey=il[2];
+    var card=$('ins');$('invSlot').appendChild(card);card.hidden=false;$('insOpen').hidden=true;$('insF').hidden=false;$('insF').style.paddingTop='1.2rem';
+    show('invask');setupInvoice();ph('Invoice link opened');return;
+  }
+  ph('Order page opened');
 
-  var chosen={pickup:null,dropoff:null}, quote=null, receipt=null, stripe=null, elements=null, who=null, picked=false;
+  var chosen={pickup:null,dropoff:null}, quote=null, receipt=null, stripe=null, elements=null, who=null, picked=false, paySecret=null;
   var yard=function(){return document.querySelector('input[name=dest]:checked').value==='yard'};
   var money=function(c){return '$'+(c/100).toLocaleString('en-US')};
   function uuid(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))}
@@ -384,11 +509,12 @@ body.locked{overflow:hidden}
     $('milesAmt').textContent=money(q.mileage);
     $('rFrom').textContent=q.pickup;$('rTo').textContent=q.yard?'Our yard, 25400 SW Grahams Ferry Rd, Sherwood':q.drop;
     $('rWhen').textContent=q.when||'As soon as possible';
-    receipt={total:q.total,base:q.base,mileage:q.mileage,miles:q.miles,yard:q.yard,pickup:q.pickup,drop:q.drop,when:q.when||'',vehicle:$('vehicle').value.trim(),email:who&&who.email};
+    receipt={total:q.total,base:q.base,mileage:q.mileage,miles:q.miles,yard:q.yard,pickup:q.pickup,drop:q.drop,when:q.when||'',vehicle:$('vehicle').value.trim(),email:who&&who.email,by:pay.receipt||'stripe'};
     try{sessionStorage.setItem('aq_rc',JSON.stringify(receipt))}catch(x){}
     $('storeNote').hidden=!q.yard;$('err2').hidden=true;
     var b=$('pay');b.disabled=false;picked=false;b.classList.add('dim');b.textContent='Pay '+money(q.total); // stays dim until a payment option is picked
-    stripe=Stripe(pay.pk);
+    stripe=Stripe(pay.pk);paySecret=pay.clientSecret;
+    ph('Price shown',{total_usd:q.total/100,miles:q.miles,scheduled:!!q.when,to_yard:!!q.yard});
     var look={theme:'night',variables:{colorPrimary:'#ffb400',colorBackground:'#0a0e15',colorText:'#e9edf2',colorDanger:'#ff8a7a',fontFamily:'Barlow, system-ui, sans-serif',borderRadius:'10px'}};
     elements=stripe.elements({clientSecret:pay.clientSecret,
       fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap'}],
@@ -432,7 +558,7 @@ body.locked{overflow:hidden}
       var err=$('err2');err.hidden=true;
       stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:retUrl()}}).then(function(r){
         var st=r.paymentIntent&&r.paymentIntent.status;
-        if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();showPaid(receipt,r.paymentIntent.id);return}
+        if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();ph('Paid',{total_usd:receipt.total/100,scheduled:!!receipt.when});showPaid(receipt,r.paymentIntent.id,paySecret);return}
         fail(err,payMsg(r));
       });
     });
@@ -469,7 +595,7 @@ body.locked{overflow:hidden}
       });
       reset();
       if(q.reason==='slot_taken')return taken(err);
-      if(q.reason==='far'){$('farMsg').textContent='The '+(q.which==='pickup'?'pick up':'drop off')+' address is more than 20 miles from our yard, so we quote it on the phone.';show('far');return}
+      if(q.reason==='far'){ph('Too far');$('farMsg').textContent='The '+(q.which==='pickup'?'pick up':'drop off')+' address is more than 20 miles from our yard, so we quote it on the phone.';show('far');return}
       if(q.reason==='pickup_not_found'||q.reason==='dropoff_not_found')return fail(err,'We could not find that address. Pick it from the list again.');
       fail(err,'Something went wrong getting the price. Please call (971) 329-0201.');
     }).catch(function(){reset();fail(err,'No connection. Please try again or call (971) 329-0201.')});
@@ -484,11 +610,51 @@ body.locked{overflow:hidden}
     stripe.confirmPayment({elements:elements,redirect:'if_required',confirmParams:{return_url:retUrl()}})
     .then(function(r){
       var st=r.paymentIntent&&r.paymentIntent.status;
-      if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();showPaid(receipt,r.paymentIntent.id);return}
+      if(!r.error&&(st==='succeeded'||st==='processing')){closeSheet();ph('Paid',{total_usd:receipt.total/100,scheduled:!!receipt.when});showPaid(receipt,r.paymentIntent.id,paySecret);return}
       b.disabled=false;b.textContent=label;
       fail(err,payMsg(r));
     }).catch(function(){b.disabled=false;b.textContent=label;fail(err,'No connection. Please try again.')});
   });
+  setupInvoice();
+
+  // Insurance invoice: the customer adds the claim details, the Worker checks the payment with Stripe and sends back
+  // the paid amounts, and the page lays out a printable invoice. Save as PDF = the browser's print dialog.
+  function setupInvoice(){
+    if(setupInvoice.done)return;setupInvoice.done=true;
+    var f=$('insF'),open=$('insOpen');
+    open.addEventListener('click',function(){var on=f.hidden;f.hidden=!on;open.setAttribute('aria-expanded',on);if(on)$('insurer').focus()});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var err=$('insErr'),go=$('insGo');err.hidden=true;
+      var body={pi:paidPi,secret:paidSecret,k:paidKey,insurer:$('insurer').value.trim(),claim:$('claim').value.trim(),policy:$('policy').value.trim(),vin:$('vin').value.trim(),plate:$('plate').value.trim()};
+      if(!body.insurer){$('insurer').focus();return fail(err,'Add the insurance company.')}
+      var v=body.vin.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(v&&!/^[A-HJ-NPR-Z0-9]{11,17}$/.test(v)){$('vin').focus();return fail(err,'Check the VIN. It is 17 letters and numbers (never I, O or Q), on the dash or the driver door.')}
+      go.disabled=true;go.textContent='Making your invoice...';
+      fetch(API+'/api/invoice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+        go.disabled=false;go.textContent='Make my invoice';
+        if(j.ok){ph('Insurance invoice made');showInvoice(j.inv);return}
+        fail(err,{insurer:'Add the insurance company.',vin:'Check the VIN. It is 17 letters and numbers (never I, O or Q), on the dash or the driver door.',not_paid:'Your payment is still going through. Try again in a minute.',refunded:'This payment was refunded, so there is nothing to invoice.'}[j.reason]||'We could not make the invoice here. Call or text (971) 329-0201 and we email it to you.');
+      }).catch(function(){go.disabled=false;go.textContent='Make my invoice';fail(err,'No connection. Please try again.')});
+    });
+    $('invBack').addEventListener('click',function(){document.body.classList.remove('inv-on');$('invWrap').hidden=true;window.scrollTo(0,0)});
+    $('invPdf').addEventListener('click',function(){var t=document.title;document.title="Aguirre's Towing invoice "+$('ivNum').textContent;window.print();setTimeout(function(){document.title=t},1000)});
+  }
+  function showInvoice(v){
+    var usd=function(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+    var day=function(ms){return new Date(ms).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',year:'numeric'})};
+    function rows(id,list){var dl=$(id);dl.innerHTML='';list.forEach(function(r){if(!r[1])return;var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];d.appendChild(dt);d.appendChild(dd);dl.appendChild(d)});dl.parentNode.hidden=!dl.children.length}
+    $('ivNum').textContent=v.number;$('ivDate').textContent=day(Date.now());$('ivPaid').textContent=day(v.paid);
+    rows('ivWho',[['Name',v.name],['Phone',v.phone],['Email',v.email]]);
+    rows('ivIns',[['Company',v.insurer],['Claim no.',v.claim],['Policy no.',v.policy]]);
+    rows('ivCar',[['Vehicle',v.vehicle],['VIN',v.vin],['Plate',v.plate]]);
+    rows('ivJob',[['Pick up',v.when||'As soon as possible, '+day(v.paid)],['From',v.pickup],['To',v.drop],['Distance',v.miles+(v.miles===1?' mile':' miles')]]);
+    var tb=$('ivLines');tb.innerHTML='';
+    var lines=v.base!=null?[['Tow, flat rate',v.base],['Mileage, '+v.miles+(v.miles===1?' mile':' miles')+' at $5.00',v.mileage]]:[['Tow service, '+v.miles+(v.miles===1?' mile':' miles'),v.total]];
+    lines.forEach(function(l){var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=l[0];b.className='n';b.textContent=usd(l[1]);tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr)});
+    $('ivTotal').textContent=usd(v.total);$('ivBy').textContent='Paid, '+v.paidBy;$('ivPaidAmt').textContent='-'+usd(v.total);
+    $('ivStore').hidden=!v.yard;
+    $('invWrap').hidden=false;document.body.classList.add('inv-on');window.scrollTo(0,0);
+  }
 })();
 </script>
 </body>
