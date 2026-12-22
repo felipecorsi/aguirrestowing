@@ -234,7 +234,17 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
     <div id="invSlot"></div>
   </section>
 
-  <section id="ask">
+  <!-- Online orders paused Dec 22 2026 (truck down). To bring back: git revert this commit. -->
+  <section id="closed">
+    <h1>Online orders are paused</h1>
+    <p class="lede">Call or message us and we will help you from there.</p>
+    <div class="cta-row">
+      <a class="btn btn-accent btn-lg" href="tel:+19713290201">Call (971) 329-0201</a>
+      <a class="btn btn-outline btn-lg" href="sms:+19713290201">Message</a>
+    </div>
+  </section>
+
+  <section id="ask" hidden>
     <h1>Order a tow</h1>
     <p class="lede">See your exact price before you&nbsp;pay.</p>
 
@@ -366,7 +376,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
   // PostHog: named steps only (never names, phones, emails, addresses, VIN or plate)
   function ph(n,p){try{window.posthog&&posthog.capture(n,p||{})}catch(x){}}
   document.addEventListener('click',function(e){if(e.target.closest('a[href^="tel:"]'))ph('Call tapped',{spot:'order page'})});
-  var sections=['paid','ask','far','invask'], paidPi=null, paidSecret=null, paidKey=null;
+  var sections=['closed','paid','ask','far','invask'], paidPi=null, paidSecret=null, paidKey=null;
   function show(id){sections.forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
   // Paid: a short note, then the receipt (what they paid, when, from, to, vehicle, price lines), then Call or Back.
   // rc = the order as shown on the price sheet. It is kept in this tab while paying, so the receipt also
@@ -407,7 +417,7 @@ posthog.init('phc_kThT5knv3r6RRBWX78c7DfJvBnShaor4XcFZzoLDvkDE',{
     var card=$('ins');$('invSlot').appendChild(card);card.hidden=false;$('insOpen').hidden=true;$('insF').hidden=false;$('insF').style.paddingTop='1.2rem';
     show('invask');setupInvoice();ph('Invoice link opened');return;
   }
-  ph('Order page opened');
+  show('closed');ph('Order page opened',{paused:true});return; // orders paused
 
   var chosen={pickup:null,dropoff:null}, quote=null, receipt=null, stripe=null, elements=null, who=null, picked=false, paySecret=null;
   var yard=function(){return document.querySelector('input[name=dest]:checked').value==='yard'};
